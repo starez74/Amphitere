@@ -3,6 +3,7 @@
 import importlib.util
 import json
 import sqlite3
+from contextlib import closing
 import tempfile
 import unittest
 from pathlib import Path
@@ -18,7 +19,7 @@ class TrainingTests(unittest.TestCase):
   self.addCleanup(self.temp.cleanup)
   self.folder=Path(self.temp.name)
   self.db=self.folder/"wiki-index.sqlite"
-  with sqlite3.connect(self.db) as db:
+  with closing(sqlite3.connect(self.db)) as db:
    db.execute("CREATE VIRTUAL TABLE wiki_fts USING fts4(title,body,url)")
    db.execute("INSERT INTO wiki_fts VALUES(?,?,?)",("Food ration",
     "Food rations offer nutrition. Avoid eating them when nearby enemies are attacking. "
