@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate reviewed Q/A against the local wiki index; emit isolated train and held-out eval."""
 import argparse,hashlib,json,re,sqlite3
+from contextlib import closing
 from pathlib import Path
 
 REQUIRED=("id","question","answer","evidence","source_title","source_url","reviewed","split")
@@ -16,7 +17,7 @@ def write(path,rows):
 def prepare(wiki,reviewed,out):
  if not wiki.is_file(): raise ValueError(f"Missing wiki index: {wiki}")
  if not reviewed.is_file(): raise ValueError(f"Missing review file: {reviewed}")
- with sqlite3.connect(f"file:{wiki.resolve().as_posix()}?mode=ro",uri=True) as db:
+ with closing(sqlite3.connect(f"file:{wiki.resolve().as_posix()}?mode=ro",uri=True)) as db:
   titles={title:(url,body) for title,url,body in db.execute("SELECT title,url,body FROM wiki_fts")}
  rows=list(read(reviewed)); ids=set(); questions={}
  train=[];evaluation=[]
