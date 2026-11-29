@@ -25,6 +25,7 @@ class TrainingTests(unittest.TestCase):
     "Food rations offer nutrition. Avoid eating them when nearby enemies are attacking. "
     "Hunger needs safe food management, not invented shops or spells.",
     "https://nethackwiki.com/wiki/Food_ration"))
+   db.commit()
   self.record=dict(id="nh-01",
    question="What food strategy should I use?",
    answer="Carry appropriate food and eat in safety rather than in combat.",
