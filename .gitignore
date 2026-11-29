@@ -97,3 +97,11 @@ util/*.lib
 util/*.exp
 submodules/CHKSUMS.tmp
 sys/amiga/regex/
+
+
+# Offline NetHackWiki training/review artifacts: local licensed source material.
+# Never commit extracted wiki dumps, player examples or model checkpoints.
+offline-wiki/
+*.gguf
+*.safetensors
+adapter_model.bin
