@@ -35,6 +35,20 @@ Review candidates one by one. Use the correct source passage (edit `evidence` to
 
 Keep **at least 10 reviewed training cases** to permit the initial training experiment and reserve independent held-out evaluation questions. More varied, carefully reviewed examples are preferable to many synthetic near-duplicates. In particular test invented mechanics and how to explicitly say *I do not know the equipment / inventory / resistance from your status values*.
 
+## Evidence refinement before approval — NetHack 5.0.0
+
+The Android port is **NetHack 5.0.0**: see `include/patchlevel.h` (VERSION_MAJOR 5, VERSION_MINOR 0, PATCHLEVEL 0), rather than blindly applying 3.6 or variant-specific advice.
+
+The 13-case audit identified six answers with weak or fragmented evidence: nh-003, nh-005, nh-007, nh-010, nh-011 and nh-013. A follow-up script searches the existing local wiki article for a focused, contiguous passage containing related mechanics. It does **not** claim that matching text validates the answer, and does not mark any record approved.
+
+```powershell
+py -3 .\scripts\Refine-NetHackEvidence.py --wiki .\offline-wiki\wiki-index.sqlite --queue .\offline-wiki\review-queue.jsonl --report .\offline-wiki\evidence-refinement.csv
+```
+
+Read the report. `NEEDS_REVIEW` means no suitably connected passage was found, not that the mechanic is false; a reviewer may need to inspect another article or the actual 5.0 engine source. `EXCERPT_UPDATED` means only that an actual passage was selected. All answers still require human review.
+
+Particular attention: a Monk armour penalty needs the exact 5.0 implementation checked; Ring nutrition and slow digestion have exceptions; cockatrice *corpse* contact must not be conflated with attacks by a living monster; Elbereth has significant version-specific rules.
+
 ## Stage 2 — Validate and prepare
 
 ```powershell
