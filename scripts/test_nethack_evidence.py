@@ -3,6 +3,7 @@
 import importlib.util
 import json
 import sqlite3
+from contextlib import closing
 import tempfile
 import unittest
 from pathlib import Path
@@ -18,7 +19,7 @@ class EvidenceTests(unittest.TestCase):
   self.addCleanup(self.tmp.cleanup)
   self.root=Path(self.tmp.name)
   self.db=self.root/"wiki-index.sqlite"
-  with sqlite3.connect(self.db) as db:
+  with closing(sqlite3.connect(self.db)) as db:
    db.execute("CREATE VIRTUAL TABLE wiki_fts USING fts4(title,body,url)")
    body="When a corpse touches an unprotected hero, petrification is dangerous. " * 15
    db.execute("INSERT INTO wiki_fts(title,body,url) VALUES(?,?,?)",
