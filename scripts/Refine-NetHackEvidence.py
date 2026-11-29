@@ -10,6 +10,7 @@ import csv
 import json
 import re
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 # Search for substantive mechanics, not article introductions or navigation.
@@ -63,7 +64,9 @@ def refine(wiki, queue, report):
     rows = [json.loads(line) for line in queue.read_text(encoding="utf-8").splitlines() if line.strip()]
     changes = 0
     findings = []
-    with sqlite3.connect(f"file:{wiki.resolve().as_posix()}?mode=ro",uri=True) as db:
+    # sqlite3.Connection context manager commits/rolls back but does NOT close.
+    # Explicit closure is required on Windows before TemporaryDirectory cleanup.
+    with closing(sqlite3.connect(f"file:{wiki.resolve().as_posix()}?mode=ro",uri=True)) as db:
         for record in rows:
             item=RULES.get(record.get("id"))
             if not item:continue
