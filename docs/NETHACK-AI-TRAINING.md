@@ -45,6 +45,14 @@ The 13-case audit identified six answers with weak or fragmented evidence: nh-00
 py -3 .\scripts\Refine-NetHackEvidence.py --wiki .\offline-wiki\wiki-index.sqlite --queue .\offline-wiki\review-queue.jsonl --report .\offline-wiki\evidence-refinement.csv
 ```
 
+Verify the Monk's role-specific −20 melee to-hit modifier directly against the *checked-out engine*, not only the wiki:
+
+```powershell
+py -3 .\scripts\Check-NetHackEngineRules.py --root . --output .\offline-wiki\engine-rule-check.json
+```
+
+This reports the 5.0.0 version macros, Monk role penalty value, armour-dependent melee modifier, and spellcasting armour code path. It exits non-zero if key structures no longer match. This structural source check is not a substitute for gameplay validation.
+
 Read the report. `NEEDS_REVIEW` means no suitably connected passage was found, not that the mechanic is false; a reviewer may need to inspect another article or the actual 5.0 engine source. `EXCERPT_UPDATED` means only that an actual passage was selected. All answers still require human review.
 
 Particular attention: a Monk armour penalty needs the exact 5.0 implementation checked; Ring nutrition and slow digestion have exceptions; cockatrice *corpse* contact must not be conflated with attacks by a living monster; Elbereth has significant version-specific rules.
