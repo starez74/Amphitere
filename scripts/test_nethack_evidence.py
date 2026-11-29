@@ -24,6 +24,7 @@ class EvidenceTests(unittest.TestCase):
    body="When a corpse touches an unprotected hero, petrification is dangerous. " * 15
    db.execute("INSERT INTO wiki_fts(title,body,url) VALUES(?,?,?)",
      ("Cockatrice",body,"https://nethackwiki.com/wiki/Cockatrice"))
+   db.commit()
   self.queue=self.root/"review-queue.jsonl"
   self.report=self.root/"refine.csv"
  def save(self,row):
